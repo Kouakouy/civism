@@ -1,0 +1,1 @@
+CREATE TABLE "report_confirmations" ("report_id" uuid NOT NULL REFERENCES "reports"("id") ON DELETE CASCADE, "user_id" uuid NOT NULL REFERENCES "users"("id") ON DELETE CASCADE, PRIMARY KEY ("report_id","user_id"));

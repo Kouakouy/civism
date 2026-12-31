@@ -1,0 +1,1 @@
+CREATE TABLE "report_flags" ("id" uuid PRIMARY KEY DEFAULT gen_random_uuid(), "report_id" uuid NOT NULL REFERENCES "reports"("id") ON DELETE CASCADE ON UPDATE CASCADE, "user_id" uuid NOT NULL, "reason" text NOT NULL, UNIQUE ("report_id","user_id"));

@@ -1,0 +1,28 @@
+name: API
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgis/postgis:16-3.4
+        env: { POSTGRES_USER: civism, POSTGRES_PASSWORD: civism, POSTGRES_DB: civism }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U civism" --health-interval 5s --health-retries 10
+    defaults:
+      run: { working-directory: apps/api }
+    env:
+      DATABASE_URL: postgresql://civism:civism@localhost:5432/civism
+      NODE_ENV: test
+      SMS_DRIVER: console
+      JWT_SECRET: ci-only-jwt-secret-0123456789abcdef
+      OTP_SECRET: ci-only-otp-secret-0123456789abcdef
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run db:migrate
+      - run: touch .env && npm test
